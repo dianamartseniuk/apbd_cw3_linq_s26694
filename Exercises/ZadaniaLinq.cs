@@ -65,7 +65,11 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie04_PierwszyPrzedmiotAnalityczny()
     {
-        throw Niezaimplementowano(nameof(Zadanie04_PierwszyPrzedmiotAnalityczny));
+        var result = (from p in DaneUczelni.Przedmioty
+                where p.Kategoria.Equals("Analytics")
+                select $"{p.Nazwa} {p.DataStartu}").FirstOrDefault();
+        
+        yield return result ?? "Nie znaleziono";
     }
 
     /// <summary>
