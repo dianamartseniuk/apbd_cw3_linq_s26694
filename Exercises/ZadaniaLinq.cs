@@ -48,7 +48,9 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie03_StudenciPosortowani()
     {
-        throw Niezaimplementowano(nameof(Zadanie03_StudenciPosortowani));
+        return  from s in DaneUczelni.Studenci
+                orderby s.Nazwisko, s.Imie
+                select $"{s.NumerIndeksu} | {s.Imie} {s.Nazwisko}";
     }
 
     /// <summary>
