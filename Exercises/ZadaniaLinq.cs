@@ -1,3 +1,4 @@
+using System.ComponentModel.Design;
 using LinqConsoleLab.PL.Data;
 
 namespace LinqConsoleLab.PL.Exercises;
@@ -120,7 +121,8 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie07_LiczbaAktywnychZapisow()
     {
-        throw Niezaimplementowano(nameof(Zadanie07_LiczbaAktywnychZapisow));
+        var result = DaneUczelni.Zapisy.Count(z => z.CzyAktywny);
+        yield return result.ToString();
     }
 
     /// <summary>
