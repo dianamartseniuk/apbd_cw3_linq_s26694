@@ -86,7 +86,11 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie05_CzyIstniejeNieaktywneZapisanie()
     {
-        throw Niezaimplementowano(nameof(Zadanie05_CzyIstniejeNieaktywneZapisanie));
+        var result = (from z in DaneUczelni.Zapisy
+                where z.CzyAktywny == false
+                select z.Id).Any();
+        
+        yield return result ? "True" : "False";
     }
 
     /// <summary>
