@@ -204,7 +204,13 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie12_ParyStudentPrzedmiot()
     {
-        throw Niezaimplementowano(nameof(Zadanie12_ParyStudentPrzedmiot));
+        var result = DaneUczelni.Studenci.SelectMany(s 
+                                => DaneUczelni.Zapisy
+                                    .Where(z => s.Id == z.StudentId)
+                                    .SelectMany(z => DaneUczelni.Przedmioty
+                                        .Where(p => p.Id == z.PrzedmiotId)
+                                        .Select(p => $"{s.Imie} {s.Nazwisko} {p.Nazwa}")));
+        return result;
     }
 
     /// <summary>
