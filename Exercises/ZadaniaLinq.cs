@@ -136,7 +136,7 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie08_UnikalneMiastaStudentow()
     {
-        var result = DaneUczelni.Studenci.Select(s => s.Miasto).Distinct().OrderBy(s => s);
+        var result = DaneUczelni.Studenci.OrderBy(s => s.Miasto).Select(s => s.Miasto).Distinct();
         return result;
     }
 
