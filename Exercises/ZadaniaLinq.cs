@@ -185,7 +185,10 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie11_PolaczStudentowIZapisy()
     {
-        throw Niezaimplementowano(nameof(Zadanie11_PolaczStudentowIZapisy));
+        var result = from s in DaneUczelni.Studenci
+                        join z in DaneUczelni.Zapisy on s.Id equals z.StudentId
+                        select $"{s.Imie} {s.Nazwisko} {z.DataZapisu}";
+        return result;
     }
 
     /// <summary>
