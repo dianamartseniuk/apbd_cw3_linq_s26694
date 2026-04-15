@@ -1,6 +1,7 @@
 using System.ComponentModel.Design;
 using System.Reflection.Metadata.Ecma335;
 using LinqConsoleLab.PL.Data;
+using LinqConsoleLab.PL.Models;
 
 namespace LinqConsoleLab.PL.Exercises;
 
@@ -272,7 +273,13 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie15_ProwadzacyILiczbaPrzedmiotow()
     {
-        throw Niezaimplementowano(nameof(Zadanie15_ProwadzacyILiczbaPrzedmiotow));
+        var result = DaneUczelni.Prowadzacy
+                    .GroupJoin(DaneUczelni.Przedmioty,
+                        pr => pr.Id,
+                        p => p.ProwadzacyId,
+                        (x, y) => new { Prowadzacy = x, Przedmioty = y })
+                    .Select(r => $"{r.Prowadzacy.Imie} {r.Prowadzacy.Nazwisko} {r.Przedmioty.Count()}");
+        return result;
     }
 
     /// <summary>
