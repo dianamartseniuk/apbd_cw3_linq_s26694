@@ -1,4 +1,5 @@
 using System.ComponentModel.Design;
+using System.Reflection.Metadata.Ecma335;
 using LinqConsoleLab.PL.Data;
 
 namespace LinqConsoleLab.PL.Exercises;
@@ -225,7 +226,12 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie13_GrupowanieZapisowWedlugPrzedmiotu()
     {
-        throw Niezaimplementowano(nameof(Zadanie13_GrupowanieZapisowWedlugPrzedmiotu));
+        var result = DaneUczelni.Zapisy
+                                .Join(DaneUczelni.Przedmioty, z => z.PrzedmiotId,
+                                        p => p.Id, (z, p) => p)
+                                .GroupBy(p => p.Nazwa)
+                                .Select(group => $"{group.Key} {group.Count()}");
+        return result;
     }
 
     /// <summary>
