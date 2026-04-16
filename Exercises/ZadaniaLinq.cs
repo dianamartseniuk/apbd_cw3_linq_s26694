@@ -1,8 +1,4 @@
-using System.ComponentModel.Design;
-using System.IO.Pipelines;
-using System.Reflection.Metadata.Ecma335;
 using LinqConsoleLab.PL.Data;
-using LinqConsoleLab.PL.Models;
 
 namespace LinqConsoleLab.PL.Exercises;
 
@@ -297,7 +293,15 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie16_NajwyzszaOcenaKazdegoStudenta()
     {
-        throw Niezaimplementowano(nameof(Zadanie16_NajwyzszaOcenaKazdegoStudenta));
+        var result = DaneUczelni.Zapisy
+                                .Where(z => z.OcenaKoncowa != null)
+                                .Join(DaneUczelni.Studenci,
+                                    z => z.StudentId,
+                                    s => s.Id,
+                                    (x, y) => new { Zapis = x, Student = y})
+                                .GroupBy(r => (r.Student.Imie, r.Student.Nazwisko))
+                                .Select(group => $"{group.Key.Imie} {group.Key.Nazwisko} {group.Max(r => r.Zapis.OcenaKoncowa)}");
+        return result;
     }
 
     /// <summary>
