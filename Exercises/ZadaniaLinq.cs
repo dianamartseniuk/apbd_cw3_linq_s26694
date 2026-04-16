@@ -89,7 +89,7 @@ public sealed class ZadaniaLinq
     public IEnumerable<string> Zadanie05_CzyIstniejeNieaktywneZapisanie()
     {
         var result = (from z in DaneUczelni.Zapisy
-                where z.CzyAktywny == false
+                where !z.CzyAktywny
                 select z.Id).Any();
         
         yield return result ? "True" : "False";
@@ -323,7 +323,7 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem()
     {
-        var result = DaneUczelni.Zapisy.Where(z => z.CzyAktywny == true)
+        var result = DaneUczelni.Zapisy.Where(z => z.CzyAktywny)
                                         .Join(DaneUczelni.Studenci,
                                                 z => z.StudentId,
                                                 s => s.Id,
@@ -405,7 +405,7 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie04_MiastaILiczbaAktywnychZapisow()
     {
-        var result = DaneUczelni.Zapisy.Where(z => z.CzyAktywny == true)
+        var result = DaneUczelni.Zapisy.Where(z => z.CzyAktywny)
                                         .Join(DaneUczelni.Studenci,
                                             z => z.StudentId,
                                             s => s.Id,
