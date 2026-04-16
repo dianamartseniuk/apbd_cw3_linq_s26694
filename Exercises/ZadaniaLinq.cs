@@ -1,4 +1,6 @@
+using System.Reflection.Metadata.Ecma335;
 using LinqConsoleLab.PL.Data;
+using Microsoft.VisualBasic;
 
 namespace LinqConsoleLab.PL.Exercises;
 
@@ -370,7 +372,20 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach()
     {
-        throw Niezaimplementowano(nameof(Wyzwanie03_ProwadzacyISredniaOcenNaIchPrzedmiotach));
+        var result = DaneUczelni.Prowadzacy.Select(pr =>
+        {
+            var oceny = DaneUczelni.Przedmioty
+                .Where(p => p.ProwadzacyId == pr.Id)
+                .SelectMany(p => DaneUczelni.Zapisy
+                    .Where(z => z.PrzedmiotId == p.Id && z.OcenaKoncowa != null)
+                    .Select(z => z.OcenaKoncowa.Value));
+
+            return oceny.Any()
+                ? $"{pr.Imie} {pr.Nazwisko} {oceny.Average()}"
+                : $"{pr.Imie} {pr.Nazwisko} brak ocen";
+        });
+
+        return result;
     }
 
     /// <summary>
