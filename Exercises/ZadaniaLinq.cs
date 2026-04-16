@@ -1,4 +1,5 @@
 using System.ComponentModel.Design;
+using System.IO.Pipelines;
 using System.Reflection.Metadata.Ecma335;
 using LinqConsoleLab.PL.Data;
 using LinqConsoleLab.PL.Models;
@@ -348,7 +349,15 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie02_PrzedmiotyStartujaceWKwietniuBezOcenKoncowych()
     {
-        throw Niezaimplementowano(nameof(Wyzwanie02_PrzedmiotyStartujaceWKwietniuBezOcenKoncowych));
+        var result = DaneUczelni.Przedmioty.Where(p => p.DataStartu.Month == 4 && p.DataStartu.Year == 2026)
+                                            .Join(DaneUczelni.Zapisy,
+                                                p => p.Id,
+                                                z => z.PrzedmiotId,
+                                                (x, y) => new { Predmiot = x, Zapis = y })
+                                            .GroupBy(xy => xy.Predmiot.Nazwa)
+                                            .Where(group => group.Sum(r => r.Zapis.OcenaKoncowa != null ? 1 : 0) == 0)
+                                            .Select(r => r.Key);
+        return result;
     }
 
     /// <summary>
