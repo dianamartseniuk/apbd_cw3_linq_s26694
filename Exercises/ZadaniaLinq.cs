@@ -274,11 +274,12 @@ public sealed class ZadaniaLinq
     public IEnumerable<string> Zadanie15_ProwadzacyILiczbaPrzedmiotow()
     {
         var result = DaneUczelni.Prowadzacy
-                    .GroupJoin(DaneUczelni.Przedmioty,
+                    .Join(DaneUczelni.Przedmioty,
                         pr => pr.Id,
                         p => p.ProwadzacyId,
-                        (x, y) => new { Prowadzacy = x, Przedmioty = y })
-                    .Select(r => $"{r.Prowadzacy.Imie} {r.Prowadzacy.Nazwisko} {r.Przedmioty.Count()}");
+                        (x, y) => new { Prowadzacy = x, Przedmiot = y })
+                    .GroupBy(p => (p.Prowadzacy.Imie, p.Prowadzacy.Nazwisko))
+                    .Select(group => $"{group.Key.Imie} {group.Key.Nazwisko} {group.Count()}");
         return result;
     }
 
@@ -296,7 +297,15 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Zadanie16_NajwyzszaOcenaKazdegoStudenta()
     {
-        throw Niezaimplementowano(nameof(Zadanie16_NajwyzszaOcenaKazdegoStudenta));
+        var result = DaneUczelni.Zapisy
+                                .Where(z => z.OcenaKoncowa != null)
+                                .Join(DaneUczelni.Studenci,
+                                    z => z.StudentId,
+                                    s => s.Id,
+                                    (x, y) => new { Zapis = x, Student = y})
+                                .GroupBy(r => (r.Student.Imie, r.Student.Nazwisko))
+                                .Select(group => $"{group.Key.Imie} {group.Key.Nazwisko} {group.Max(r => r.Zapis.OcenaKoncowa)}");
+        return result;
     }
 
     /// <summary>
