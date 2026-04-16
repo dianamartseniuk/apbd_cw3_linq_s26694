@@ -388,7 +388,15 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie04_MiastaILiczbaAktywnychZapisow()
     {
-        throw Niezaimplementowano(nameof(Wyzwanie04_MiastaILiczbaAktywnychZapisow));
+        var result = DaneUczelni.Zapisy.Where(z => z.CzyAktywny == true)
+                                        .Join(DaneUczelni.Studenci,
+                                            z => z.StudentId,
+                                            s => s.Id,
+                                            (x, y) => new { Zapis = x, Student = y })
+                                        .GroupBy(xy => xy.Student.Miasto)
+                                        .OrderByDescending(group => group.Count())
+                                        .Select(group => $"{group.Key} {group.Count()}");
+        return result;
     }
 
     private static NotImplementedException Niezaimplementowano(string nazwaMetody)
