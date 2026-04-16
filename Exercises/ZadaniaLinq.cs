@@ -323,7 +323,15 @@ public sealed class ZadaniaLinq
     /// </summary>
     public IEnumerable<string> Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem()
     {
-        throw Niezaimplementowano(nameof(Wyzwanie01_StudenciZWiecejNizJednymAktywnymPrzedmiotem));
+        var result = DaneUczelni.Zapisy.Where(z => z.CzyAktywny == true)
+                                        .Join(DaneUczelni.Studenci,
+                                                z => z.StudentId,
+                                                s => s.Id,
+                                                (x, y) => new { Zapis = x, Student = y })
+                                        .GroupBy(xy => (xy.Student.Imie, xy.Student.Nazwisko))
+                                        .Where(group => group.Count() > 1)
+                                        .Select(r => $"{r.Key.Imie} {r.Key.Nazwisko} {r.Count()}");
+        return result;
     }
 
     /// <summary>
